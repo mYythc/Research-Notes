@@ -3,7 +3,8 @@
 **Authors:** Joan Solà, Jeremie Deray, Dinesh Atchuthan (2018; v9, 2021-12-08)  
 **Paper:** [arXiv:1812.01537](https://arxiv.org/abs/1812.01537) · [PDF (v9)](https://arxiv.org/pdf/1812.01537v9)  
 **Keywords:** Lie Groups, Lie Algebra, Manifold Optimisation, Jacobians, State Estimation, SLAM  
-**Implementation:** [manif (C++)](https://github.com/artivis/manif)
+**Implementation:** [manif (C++)](https://github.com/artivis/manif)  
+**Background knowledge:** [Lie Theory（李理论）](../Knowledge/Lie-Theory.md)
 
 ## 1. Introduction
 
@@ -16,6 +17,8 @@
 ## 2. A Micro Lie Theory
 
 ### 2.1 Lie group, group action and identity (II-A–B)
+
+相关知识：[ Group and Lie group ](../Knowledge/Lie-Theory.md#lie-group)。
 
 Lie Group（李群）是同时具有光滑流形结构与群结构的空间，群乘法与求逆是光滑的。群运算满足封闭性、结合律、单位元和逆元。Identity Element（单位元） $E$ 满足 $EX=XE=X$ ，不一定是坐标原点。
 
@@ -30,6 +33,8 @@ $$
 $SO(2)$ 是所有二维旋转矩阵组成的群（矩阵乘法），并不是单个矩阵。Group Action（群作用） $Rv$ 将普通向量 $v$ 旋转，而 $R_1R_2$ 是群元素的复合。两者需要区分。
 
 ### 2.2 Tangent space and Lie algebra (II-C, Eq. 8–11)
+
+相关知识：[ Tangent space, tangent bundle and Lie algebra ](../Knowledge/Lie-Theory.md#tangent-space)。
 
 Tangent Space（切空间） $T_X\mathcal M$ 是状态 $X$ 处所有可能瞬时速度组成的线性空间。Lie Algebra（李代数） $\mathfrak g=T_EG$ 是单位元处的切空间，并带有李括号结构。
 
@@ -59,6 +64,8 @@ $$
 
 ### 2.3 Hat and Vee (Eq. 10–11, Example 3)
 
+相关知识：[ Hat and Vee ](../Knowledge/Lie-Theory.md#hat-vee)。
+
 Hat / Vee（帽映射 / 反帽映射）是普通向量坐标与李代数元素之间互逆的线性映射，不是求导或乘方。
 
 对二维旋转矩阵求导，在单位元处得到生成元：
@@ -81,6 +88,8 @@ $$
 Vee 从矩阵读回三个独立参数。Hat 的结果不是旋转矩阵，只是切向量的矩阵表示。
 
 ### 2.4 Exponential and logarithmic maps (II-D, Eq. 12–24)
+
+相关知识：[ Exponential and logarithmic maps ](../Knowledge/Lie-Theory.md#exponential-logarithmic-maps)。
 
 Exponential Map（指数映射）将李代数中的增量转换为群元素。矩阵群中，恒定局部速度满足 $\dot X=X\omega^\wedge$ ，其解为 $X(t)=X(0)\exp(t\omega^\wedge)$ 。令 $\tau=t\omega$ ，则
 
@@ -116,6 +125,8 @@ $$
 
 ### 2.5 Plus and Minus operators (II-E, Eq. 25–28)
 
+相关知识：[ Plus and Minus ](../Knowledge/Lie-Theory.md#plus-minus)。
+
 Plus / Minus（加减算子）分别用于状态更新及计算相对增量。原文默认采用右版本（局部坐标）：
 
 $$
@@ -128,6 +139,8 @@ $$
 二维例子：从 $R(90^\circ)$ 再旋转 90° 得到 $R(180^\circ)=-I_2$ ，而不是两个旋转矩阵相加。这里角度是便于理解的简写，实际 Exp 输入弧度。Minus 只能在选定的 Log 分支内恢复相对增量。
 
 ### 2.6 Adjoint (II-F, Eq. 29–34)
+
+相关知识：[ Adjoint ](../Knowledge/Lie-Theory.md#adjoint)。
 
 Adjoint（伴随作用）与 Adjoint Matrix（伴随矩阵）用于在局部和全局坐标之间转换同一运动增量。
 
@@ -178,6 +191,8 @@ $$
 
 ### 2.7 Jacobians on Lie groups (II-G, Eq. 35–50)
 
+相关知识：[ Manifold Jacobians ](../Knowledge/Lie-Theory.md#manifold-jacobian)。
+
 Jacobian（雅可比矩阵）描述输入切空间的小扰动如何影响输出切空间。对于 $f:\mathcal M\to\mathcal N$ ，若输入、输出自由度分别为 $m,n$ ，右雅可比定义为
 
 $$
@@ -193,6 +208,8 @@ $$
 例如 $f(R(\theta))=R(2\theta)$ ，输入由 30° 变为 31°，输出由 60° 变为 62°，故局部雅可比为 2（维数 $1\times1$ ）。一般函数需取扰动趋近零的极限，不能直接除以向量。左、右与交叉雅可比通过伴随联系，详细公式作为查询工具。
 
 ### 2.8 Uncertainty and covariance propagation (II-H, Eq. 51–55)
+
+相关知识：[ Covariance propagation ](../Knowledge/Lie-Theory.md#covariance-propagation)。
 
 Uncertainty（不确定性）在切空间中用随机扰动表示：
 
@@ -213,6 +230,8 @@ $$
 
 ### 2.9 Discrete integration (II-I, Eq. 56)
 
+相关知识：[ Discrete integration ](../Knowledge/Lie-Theory.md#discrete-integration)。
+
 Discrete Integration（离散积分）将时变速度近似为分段常值，按时间顺序复合每段增量：
 
 $$
@@ -232,6 +251,8 @@ $$
 中间参考坐标系必须匹配。作者先整理求逆、复合、指数映射、群作用等基本雅可比模块，再通过链式法则拼接复杂导数。思想类似自动微分，不需要重新证明每个复合函数的导数。
 
 ## 4. Composite Manifolds
+
+相关知识：[ Composite manifolds ](../Knowledge/Lie-Theory.md#composite-manifold)。
 
 Composite Manifold（复合流形）用于将异质状态组成统一优化变量。教学例：三维位置 $p\in\mathbb R^3$ 、姿态 $R\in SO(3)$ 、速度 $v\in\mathbb R^3$ ，共 9 个自由度。
 
