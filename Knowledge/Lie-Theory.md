@@ -41,7 +41,7 @@ A group is a set equipped with a binary operation satisfying closure, associativ
 
 | 群 | 运算 | 单位元 | 逆元 |
 |---|---|---|---|
-| 实数加法群 | 加法 | 0 | 负数 |
+| 实数加法群 | 加法 | 0 | 相反数 |
 | 非零实数乘法群 | 乘法 | 1 | 倒数 |
 | 单位复数群 | 复数乘法 | $1+0i$ | 复共轭 |
 | 旋转矩阵群 | 矩阵乘法 | $I$ | $R^\top$ |
