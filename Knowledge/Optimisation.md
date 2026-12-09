@@ -370,3 +370,73 @@ $$
 若 $a^1\geq0$ 且 $\mathbb E[\delta^2]\leq25$ ，最大可能的 $\mathbb E[\delta]$ 为 5（确定性偏差 5 达到），所以最坏期望利润为 $u^1(a^1,20)-5a^1$ 。正则化项由 DRO 推导而来，并非额外实际生产成本。一般非线性收益或额外行动约束下不能直接套用这一精确等式。
 
 **相关论文：** [Strategically Robust Game Theory via Optimal Transport — Sections 3.1, 3.3, 4.3](../Papers/Strategically%20Robust%20Game%20Theory%20via%20Optimal%20Transport.md)
+
+
+<a name="subgradient"></a>
+
+## 6. Subgradient and loss linearisation（次梯度与损失线性化）
+
+对凸函数 $f:\mathbb R^d\to\mathbb R$，若 $g\in\mathbb R^d$ 满足
+
+$$
+f(y)\geq f(x)+g^T(y-x),\qquad \forall y\in\mathbb R^d,
+$$
+
+则 $g$ 是 $x$ 处的次梯度（Subgradient），所有次梯度组成次微分 $\partial f(x)$。几何上，右侧是经过 $(x,f(x))$ 的全局支撑超平面。可微时 $\partial f(x)=\{\nabla f(x)\}$；次梯度不是二阶导数。二阶可微函数的 Hessian 半正定可用于判断凸性。
+
+例如 $f(x)=|x|$ 在零点不可微，但 $|y|\geq gy$ 对任意 $y$ 成立当且仅当 $g\in[-1,1]$。所以 $\partial f(0)=[-1,1]$。
+
+<a name="loss-linearisation"></a>
+
+### Loss linearisation（损失线性化）
+
+在线学习希望控制 $f(x)-f(u)$。由于比较决策的损失前面是负号，要构造遗憾上界，就需要 $f(u)$ 的下界。代入支撑超平面：
+
+$$
+f(x)-f(u)\leq f(x)-[f(x)+g^T(u-x)]=g^T(x-u).
+$$
+
+例如 $f(x)=x^2/2$，当前决策 $x=0.8$，比较决策 $u=0.2$，梯度 $g=0.8$。真实损失差为 $0.30$，线性化上界为 $0.48$。这里的上界来自凸性，而非近似等式；进一步的次线性遗憾界需要具体算法证明。参见 [Regret](Online-Learning.md#regret)。
+
+<a name="euclidean-projection"></a>
+
+## 7. Euclidean projection（欧氏投影）
+
+对非空闭凸集 $C\subseteq\mathbb R^d$，定义
+
+$$
+\operatorname{Proj}_C(z)=\arg\min_{x\in C}\|x-z\|_2^2.
+$$
+
+最优点唯一。若 $C$ 为单位球，则投影为 $z/\max(1,\|z\|_2)$。例如 $z=(1.6,1.2)^T$ 的范数为 2，投影为 $(0.8,0.6)^T$。
+
+对二次正则化子问题，给定累计梯度 $G\in\mathbb R^d$ 和学习率 $\eta>0$：
+
+$$
+G^Tx+\frac{\|x\|_2^2}{2\eta}
+=\frac{\|x+\eta G\|_2^2}{2\eta}-\frac{\eta\|G\|_2^2}{2}.
+$$
+
+最后一项与 $x$ 无关，所以约束最优解为 $\operatorname{Proj}_C(-\eta G)$。负号来自最小化问题的驻点条件，而不是构造线性损失时预先取负梯度。参见 [FTRL](Online-Learning.md#ftrl)。
+
+<a name="mahalanobis-regularization"></a>
+
+## 8. Mahalanobis regularization（马氏正则化）
+
+对对称正定矩阵 $A\in\mathbb R^{N\times N}$ 和决策矩阵 $X\in\mathbb R^{N\times d}$，定义 $\|X\|_A^2=\operatorname{Tr}(X^TAX)$。迹是对角元素之和；$X^TAX$ 为 $d\times d$ 矩阵，最终结果为标量。
+
+取 $A=(N+1)I_N-\mathbf1_N\mathbf1_N^T$，其中 $\mathbf1_N$ 为全 1 列向量，则
+
+$$
+\begin{aligned}
+\|X\|_A^2
+&=(N+1)\sum_i\|X_{i:}\|_2^2-\left\|\sum_i X_{i:}\right\|_2^2\cr
+&=\sum_i\|X_{i:}\|_2^2+\sum_{i<j}\|X_{i:}-X_{j:}\|_2^2.
+\end{aligned}
+$$
+
+第二个等号由展开平方得到。第一项限制决策大小，第二项惩罚任务差异。公共方向 $\mathbf1_N$ 的特征值为 1，正交补上的特征值为 $N+1$，所以差异方向受到更强的惩罚。二维等值线由圆变为沿公共方向拉长的椭圆。
+
+对于两个一维任务，$A=\begin{pmatrix}2&-1\cr-1&2\end{pmatrix}$。若累计梯度为 $(-1,0)^T$，最小化 $\eta(-x_1)+x_1^2+x_2^2-x_1x_2$ 的无约束解为 $(2\eta/3,\eta/3)^T$，因为驻点条件为 $2x_1-x_2=\eta$ 和 $2x_2-x_1=0$。即使任务 2 未直接收到梯度，其决策也会受到任务 1 的影响；这不意味着共享信息一定有利。
+
+**相关论文：** [Multitask Online Learning: Listen to the Neighborhood Buzz](https://arxiv.org/abs/2310.17385)。
