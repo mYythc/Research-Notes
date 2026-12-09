@@ -382,9 +382,9 @@ $$
 f(y)\geq f(x)+g^T(y-x),\qquad \forall y\in\mathbb R^d,
 $$
 
-则 $g$ 是 $x$ 处的次梯度（Subgradient），所有次梯度组成次微分 $\partial f(x)$。几何上，右侧是经过 $(x,f(x))$ 的全局支撑超平面。可微时 $\partial f(x)=\{\nabla f(x)\}$；次梯度不是二阶导数。二阶可微函数的 Hessian 半正定可用于判断凸性。
+则 $g$ 是 $x$ 处的次梯度（Subgradient），所有次梯度组成次微分 $\partial f(x)$。几何上，右侧是经过 $(x,f(x))$ 的全局支撑超平面。可微时 $\partial f(x)=\lbrace \nabla f(x)\rbrace$；次梯度不是二阶导数。二阶可微函数的 Hessian 半正定可用于判断凸性。
 
-例如 $f(x)=|x|$ 在零点不可微，但 $|y|\geq gy$ 对任意 $y$ 成立当且仅当 $g\in[-1,1]$。所以 $\partial f(0)=[-1,1]$。
+例如 $f(x)=\lvert x\rvert$ 在零点不可微，但 $\lvert y\rvert \geq gy$ 对任意 $y$ 成立当且仅当 $g\in[-1,1]$。所以 $\partial f(0)=[-1,1]$。
 
 <a name="loss-linearisation"></a>
 
@@ -405,16 +405,16 @@ $$
 对非空闭凸集 $C\subseteq\mathbb R^d$，定义
 
 $$
-\operatorname{Proj}_C(z)=\arg\min_{x\in C}\|x-z\|_2^2.
+\operatorname{Proj}_C(z)=\arg\min_{x\in C}\lVert x-z\rVert _2^2.
 $$
 
-最优点唯一。若 $C$ 为单位球，则投影为 $z/\max(1,\|z\|_2)$。例如 $z=(1.6,1.2)^T$ 的范数为 2，投影为 $(0.8,0.6)^T$。
+最优点唯一。若 $C$ 为单位球，则投影为 $z/\max(1,\lVert z\rVert _2)$。例如 $z=(1.6,1.2)^T$ 的范数为 2，投影为 $(0.8,0.6)^T$。
 
-对二次正则化子问题，给定累计梯度 $G\in\mathbb R^d$ 和学习率 $\eta>0$：
+对二次正则化子问题，给定累计梯度 $G\in\mathbb R^d$ 和学习率 $\eta\gt 0$：
 
 $$
-G^Tx+\frac{\|x\|_2^2}{2\eta}
-=\frac{\|x+\eta G\|_2^2}{2\eta}-\frac{\eta\|G\|_2^2}{2}.
+G^Tx+\frac{\lVert x\rVert _2^2}{2\eta}
+=\frac{\lVert x+\eta G\rVert _2^2}{2\eta}-\frac{\eta\lVert G\rVert _2^2}{2}.
 $$
 
 最后一项与 $x$ 无关，所以约束最优解为 $\operatorname{Proj}_C(-\eta G)$。负号来自最小化问题的驻点条件，而不是构造线性损失时预先取负梯度。参见 [FTRL](Online-Learning.md#ftrl)。
@@ -423,15 +423,15 @@ $$
 
 ## 8. Mahalanobis regularization（马氏正则化）
 
-对对称正定矩阵 $A\in\mathbb R^{N\times N}$ 和决策矩阵 $X\in\mathbb R^{N\times d}$，定义 $\|X\|_A^2=\operatorname{Tr}(X^TAX)$。迹是对角元素之和；$X^TAX$ 为 $d\times d$ 矩阵，最终结果为标量。
+对对称正定矩阵 $A\in\mathbb R^{N\times N}$ 和决策矩阵 $X\in\mathbb R^{N\times d}$，定义 $\lVert X\rVert _A^2=\operatorname{Tr}(X^TAX)$。迹是对角元素之和；$X^TAX$ 为 $d\times d$ 矩阵，最终结果为标量。
 
 取 $A=(N+1)I_N-\mathbf1_N\mathbf1_N^T$，其中 $\mathbf1_N$ 为全 1 列向量，则
 
 $$
 \begin{aligned}
-\|X\|_A^2
-&=(N+1)\sum_i\|X_{i:}\|_2^2-\left\|\sum_i X_{i:}\right\|_2^2\cr
-&=\sum_i\|X_{i:}\|_2^2+\sum_{i<j}\|X_{i:}-X_{j:}\|_2^2.
+\lVert X\rVert _A^2
+&=(N+1)\sum_i\lVert X_{i:}\rVert _2^2-\left\lVert \sum_i X_{i:}\right\rVert _2^2\cr
+&=\sum_i\lVert X_{i:}\rVert _2^2+\sum_{i\lt j}\lVert X_{i:}-X_{j:}\rVert _2^2.
 \end{aligned}
 $$
 
