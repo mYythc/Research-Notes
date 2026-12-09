@@ -24,7 +24,7 @@ $T$ 是总轮数，$x_t,u$ 是 $d$ 维决策，遗憾值为标量。通常比较
 
 ### Sublinear regret（次线性遗憾）
 
-若 $R_T(u)\leq CT^\alpha$，其中 $C$ 与 $T$ 无关且 $0\leq\alpha<1$，则
+若 $R_T(u)\leq CT^\alpha$，其中 $C$ 与 $T$ 无关且 $0\leq\alpha\lt 1$，则
 
 $$
 \frac{R_T(u)}{T}\leq\frac{C}{T^{1-\alpha}}\to0.
@@ -45,7 +45,7 @@ $$
 FTL（Follow the Leader）选择历史损失最小的决策：
 
 $$
-x_t\in\arg\min_{x\in C}\sum_{s<t}\ell_s(x).
+x_t\in\arg\min_{x\in C}\sum_{s\lt t}\ell_s(x).
 $$
 
 历史全局最优不保证下一轮最优。即使损失为凸函数，FTL 仍可能因历史累计梯度变号而在可行域两端跳动。例如在 $[-1,1]$ 上累计线性损失从 $\delta x$ 变成 $-\delta x$，任意小的正数 $\delta$ 都可能导致最优解从 -1 跳到 1。
@@ -53,20 +53,20 @@ $$
 FTRL（Follow the Regularized Leader）增加正则化，控制决策敏感性。用实际观察到的梯度构造线性损失（见 [Loss linearisation](Optimisation.md#loss-linearisation)），采用二次正则化时：
 
 $$
-x_t=\arg\min_{x\in C}\left\{\left(\sum_{s<t}g_s\right)^Tx+\frac{\|x\|_2^2}{2\eta}\right\}.
+x_t=\arg\min_{x\in C}\left\lbrace \left(\sum_{s\lt t}g_s\right)^Tx+\frac{\lVert x\rVert _2^2}{2\eta}\right\rbrace .
 $$
 
-学习率 $\eta>0$。无约束时令梯度为零得到 $x_t=-\eta\sum_{s<t}g_s$，有闭凸约束时通过[配方及欧氏投影](Optimisation.md#euclidean-projection)求解。梯度为负并不矛盾：例如 $g=-1$，最小化线性损失 $-x$ 应向正方向移动；构造目标时不预先取负号。FTRL 使用累计梯度直接选择决策，不等同于一般的梯度下降。
+学习率 $\eta\gt 0$。无约束时令梯度为零得到 $x_t=-\eta\sum_{s\lt t}g_s$，有闭凸约束时通过[配方及欧氏投影](Optimisation.md#euclidean-projection)求解。梯度为负并不矛盾：例如 $g=-1$，最小化线性损失 $-x$ 应向正方向移动；构造目标时不预先取负号。FTRL 使用累计梯度直接选择决策，不等同于一般的梯度下降。
 
 ### Why a square-root regret bound?（平方根上界从何而来）
 
-在 $0\in C$、固定学习率、$\|u\|_2\leq D$、$\|g_t\|_2\leq L$ 的条件下，二次 FTRL 有标准界
+在 $0\in C$、固定学习率、$\lVert u\rVert _2\leq D$、$\lVert g_t\rVert _2\leq L$ 的条件下，二次 FTRL 有标准界
 
 $$
 R_T(u)\leq\frac{D^2}{2\eta}+\frac{\eta L^2T}{2}.
 $$
 
-第一项随学习率增大而减小，第二项相反。对右侧求导并令导数为零，取 $\eta=D/(L\sqrt T)$（$D,L>0$），得到 $R_T(u)\leq DL\sqrt T$。这是提前知道 $T$ 的固定学习率版本；未知轮数可采用其他学习率策略，常数可能变化。此处引用标准 FTRL 界，并非证明该界本身。
+第一项随学习率增大而减小，第二项相反。对右侧求导并令导数为零，取 $\eta=D/(L\sqrt T)$（$D,L\gt 0$），得到 $R_T(u)\leq DL\sqrt T$。这是提前知道 $T$ 的固定学习率版本；未知轮数可采用其他学习率策略，常数可能变化。此处引用标准 FTRL 界，并非证明该界本身。
 
 <a name="multitask-learning"></a>
 
@@ -93,7 +93,7 @@ $$
 对 $N\geq2$，定义平均比较决策 $\bar u=N^{-1}\sum_iU_{i:}$，及
 
 $$
-\sigma^2(U)=\frac{1}{N-1}\sum_i\|U_{i:}-\bar u\|_2^2.
+\sigma^2(U)=\frac{1}{N-1}\sum_i\lVert U_{i:}-\bar u\rVert _2^2.
 $$
 
 单任务时定义为零。这里平均的是不同任务的固定比较决策，不是同一任务随时间变化的预测。例：三个一维比较决策为 0.2、0.4、0.6，均值为 0.4，方差为 0.04。对通信图的闭邻域同样可以定义局部方差。
@@ -111,7 +111,7 @@ $$
 当最佳参数（例如任务方差）未知时，可以并行运行多个候选算法，再根据历史表现组合预测。设专家 $k$ 在第 $t$ 轮提供预测 $x_t^{(k)}$，累计线性损失为 $L_t^{(k)}=\sum_{s=1}^t g_s^Tx_s^{(k)}$，则 Hedge 的一种权重形式为
 
 $$
-p_{t+1}^{(k)}=\frac{\exp(-\lambda L_t^{(k)})}{\sum_j\exp(-\lambda L_t^{(j)})},\qquad \lambda>0.
+p_{t+1}^{(k)}=\frac{\exp(-\lambda L_t^{(k)})}{\sum_j\exp(-\lambda L_t^{(j)})},\qquad \lambda\gt 0.
 $$
 
 实际预测是 $\sum_k p_t^{(k)}x_t^{(k)}$。权重非负且和为 1，损失越小权重越大。这里的专家是算法，不是智能体。可变学习率版本需采用相应的更新和分析。
@@ -121,7 +121,7 @@ $$
 指数加权也可看作带负熵正则化的 FTRL：
 
 $$
-\min_{p\in\Delta_M}\left\{\sum_kp_kL_k+\lambda^{-1}\sum_kp_k\ln p_k\right\},
+\min_{p\in\Delta_M}\left\lbrace \sum_kp_kL_k+\lambda^{-1}\sum_kp_k\ln p_k\right\rbrace ,
 $$
 
 其中 $\Delta_M$ 为 $M$ 个非负权重且和为 1 的集合，约定 $0\ln0=0$。由等式约束的拉格朗日乘子法，内部最优点满足 $L_k+\lambda^{-1}(1+\ln p_k)+\mu=0$。求出指数形式后归一化，即得到 Hedge 权重。参见 [KKT](Optimisation.md#kkt)。
@@ -134,7 +134,7 @@ Static regret 使用不随时间变化的比较决策；Dynamic regret 则允许
 
 $$
 R_T^{\rm dyn}=\sum_{t=1}^T[\ell_t(x_t)-\ell_t(u_t)],\qquad
-P_T=\sum_{t=2}^T\|u_t-u_{t-1}\|_2.
+P_T=\sum_{t=2}^T\lVert u_t-u_{t-1}\rVert _2.
 $$
 
 $P_T$ 为比较序列的路径长度。若未来变化完全不可预测，一般无法保证次线性动态遗憾。因此需要限制环境变化程度，或利用额外的预测信息。静态无遗憾并不意味着能够追踪每轮最优点。
