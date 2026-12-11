@@ -30,12 +30,12 @@ $$
 \min_{\psi\in\Psi}\max_{f\in\mathcal F}L(\psi,f).
 $$
 
-初步推导（不是 Huang 的定理）：若存在 $\bar\psi$ 满足所有模型下 $\Delta_{\bar\psi,T}(f)\leq\epsilon$ ，且 $0\leq C_{\psi,T}(f)\leq C_{\max}$ ，则任何达到最小值的 $\psi_R^*$ 满足
+初步推导（不是 Huang 的定理）：若存在 $\bar\psi$ 满足所有模型下 $\Delta_{\bar\psi,T}(f)\leq\epsilon$ ，且 $0\leq C_{\psi,T}(f)\leq C_{\max}$ ，则任何达到最小值的 $\psi_R^{\ast}$ 满足
 
 $$
 \begin{aligned}
-\beta\max_f\Delta_{\psi_R^*,T}(f)
-&\leq\max_f L(\psi_R^*,f)\cr
+\beta\max_f\Delta_{\psi_R^{\ast},T}(f)
+&\leq\max_f L(\psi_R^{\ast},f)\cr
 &\leq\max_f L(\bar\psi,f)\cr
 &\leq\beta\epsilon+C_{\max}.
 \end{aligned}
@@ -55,7 +55,7 @@ $$
 
 $q_f$ 为归一化的名义权重。可取均匀权重，亦可研究后验权重。鲁棒性代价 (Price of Robustness) 是 P3 与相同权重下无约束问题的最优值差。
 
-有限模型、有限状态动作情形下，这些问题可归入 ME-POMDP 或 constrained POMDP。特别地，令隐藏模型按正权重 $q_f$ 初始化，定义终端损失 $g_f=\mathbf 1_{\{f^*=f\}}(M-\eta^{\mathrm{goal}}(\pi_{T+1}))/q_f$ ，则 $\mathbb E[g_f]=\Delta_{\psi,T}(f)$ 。故逐模型约束可转为期望约束。这一归约本身不是拟主张的创新。
+有限模型、有限状态动作情形下，这些问题可归入 ME-POMDP 或 constrained POMDP。特别地，令隐藏模型按正权重 $q_f$ 初始化，定义终端损失 $g_f=\mathbf 1_{\{f^{\ast}=f\}}(M-\eta^{\mathrm{goal}}(\pi_{T+1}))/q_f$ ，则 $\mathbb E[g_f]=\Delta_{\psi,T}(f)$ 。故逐模型约束可转为期望约束。这一归约本身不是拟主张的创新。
 
 ## 3. Task-oriented exploration
 
