@@ -19,7 +19,7 @@ Mediator 通过额外奖励影响自主学习的 agents，而不能直接指定�
 | $\pi_t\in\Pi$ | 当前联合策略 (joint policy) |
 | $r$ | 原始奖励 |
 | $u_t\in\mathcal U$ | 额外奖励 (steering reward) |
-| $f^*\in\mathcal F$ | 固定但未知的真实学习动力学；候选模型集合已知 |
+| $f^{\ast}\in\mathcal F$ | 固定但未知的真实学习动力学；候选模型集合已知 |
 | $\psi\in\Psi$ | Mediator 的历史依赖决策规则 |
 | $U_{\max}$ | 单个额外奖励的上界 |
 | $\eta^{\mathrm{goal}}$ | 终端目标函数 |
@@ -29,7 +29,7 @@ Mediator 通过额外奖励影响自主学习的 agents，而不能直接指定�
 ### Markovian agents (Definition 3.1)
 
 $$
-\pi_{t+1}\sim f^*(\cdot\mid\pi_t,r+u_t).
+\pi_{t+1}\sim f^{\ast}(\cdot\mid\pi_t,r+u_t).
 $$
 
 $$
@@ -94,15 +94,15 @@ $$
 \beta\geq\frac{C_{\max}K}{\epsilon'},
 $$
 
-则 $\psi^*\in\Psi^{\epsilon+\epsilon'}$ 。
+则 $\psi^{\ast}\in\Psi^{\epsilon+\epsilon'}$ 。
 
 推导直觉：设比较策略 $\bar\psi\in\Psi^{\epsilon/K}$ ，由最优性及非负成本，
 
 $$
 \begin{aligned}
-\beta\max_f\Delta_{\psi^*,T}(f)
-&\leq\beta\sum_f\Delta_{\psi^*,T}(f)\cr
-&\leq\sum_f[\beta\Delta_{\psi^*,T}(f)+C_{\psi^*,T}(f)]\cr
+\beta\max_f\Delta_{\psi^{\ast},T}(f)
+&\leq\beta\sum_f\Delta_{\psi^{\ast},T}(f)\cr
+&\leq\sum_f[\beta\Delta_{\psi^{\ast},T}(f)+C_{\psi^{\ast},T}(f)]\cr
 &\leq\beta\epsilon+KC_{\max}.
 \end{aligned}
 $$
